@@ -39,6 +39,13 @@ public class CheckOfflineVoice {
                 Path path=output.resolve(String.format("%02d.wav",i+1));wav(path,audio.getSamples(),audio.getSampleRate());
                 System.out.printf(Locale.ROOT,"sample=%02d synthesis_seconds=%.4f audio_seconds=%.4f%n",i+1,(System.nanoTime()-start)/1e9,audio.getSamples().length/22050.0);
             }
+            for(String phrase : List.of("Mamo", "chce kupe", "chcę kupę", "Chcę pić", "Proszę o wodę")) {
+                float[] raw = voice.generate(phrase, 1f, new AtomicBoolean()).getSamples();
+                float[] punctuated = voice.generate(phrase + ".", 1f, new AtomicBoolean()).getSamples();
+                if(!Arrays.equals(raw, punctuated)) throw new AssertionError(phrase);
+                SpeechLoudness.normalize(raw); wav(output.resolve(phrase+".wav"),raw,22050);
+                System.out.println(phrase + " " + raw.length);
+            }
             float slow=voice.generate(texts.get(0),0.75f,new AtomicBoolean()).getSamples().length;
             float fast=voice.generate(texts.get(0),1.45f,new AtomicBoolean()).getSamples().length;
             if(slow<=fast*1.5)throw new AssertionError("Tempo does not affect duration");

@@ -20,3 +20,7 @@ __pycache__/
 !.env.example
 
 **/.cxx/
+
+# Reviewed source archives and phoneme data required by licenses/native-sources.json
+!/third_party/source-archives/*-source.zip
+!/third_party/espeak-ng/phsource/**/*.wav

@@ -18,8 +18,14 @@ internal class OfflineVoice(private val root: File) {
     private val phonemizer = PolishPhonemizer(File(root, "espeak-ng-data"))
     private val settings = Properties().apply { File(root, "voice.properties").inputStream().use { load(it) } }
     private val speaker = settings.getProperty("speaker").split(',').map { it.toFloat() }.toFloatArray()
-    private val temperature = settings.getProperty("temperature").toFloat()
-    private val lengthScale = settings.getProperty("lengthScale").toFloat()
+    // Listening preset E overrides the original model defaults in voice.properties.
+    private val temperature = 0.65f
+    private val lengthScale = 1.0f
+
+    private fun finishUtterance(text: String): String {
+        val end = text.trimEnd { it.isWhitespace() || it in "»”’\"')]}" }.lastOrNull()
+        return if (end != null && end.isLetterOrDigit()) "$text." else text
+    }
     private val options = OrtSession.SessionOptions().apply {
         setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(1, 4))
         setInterOpNumThreads(1)
@@ -120,7 +126,7 @@ internal class OfflineVoice(private val root: File) {
             if (pending.isNotEmpty()) pending.append(' ')
             pending.append(word)
         }
-        if (pending.isNotEmpty()) parts.add(pending.toString())
+        if (pending.isNotEmpty()) parts.add(finishUtterance(pending.toString()))
         val chunks = parts.map { sentence(it, speed, cancelled) }
         if (cancelled.get()) throw CancellationException()
         val size = chunks.sumOf { it.size.toLong() }
