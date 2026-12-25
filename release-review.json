@@ -1,6 +1,6 @@
 {
   "dependencyLockSha256": "463cfc57bc4b37edd1a40886bc4310edf5900240e4e6cfe3c773afe6910c6ef0",
-  "reviewInputsSha256": "92c756709b6333c6f9fb01d7fb671757a6c13c01c4516c732a1eca1383a6f587",
+  "reviewInputsSha256": "f1bb897aae38a13997024ac0ab86b87e4b10aa549f1bd89226a58ed7b2d682f1",
   "weightsPermission": {
     "status": "approved",
     "evidence": "docs/audit/matcha-license-review.md",
@@ -28,17 +28,15 @@
   },
   "hostTests": {
     "status": "approved",
-    "evidence": "docs/audit/host-tests.md",
-    "sha256": "16cac55340992bd24a566fba90ea4cb1cc9e2d6c64bc407236a69f27a08cfb35"
+    "evidence": "docs/audit/host-tests-1.1.md",
+    "sha256": "d7331f519b2f75f6ef1f1b4f9e0b974bedcb8fb426202f8e95f4f95ed93e9f0e"
   },
   "deviceTests": {
-    "status": "approved",
-    "evidence": "docs/audit/device-tests-s23.md",
-    "sha256": "0527212b31247b5a6ebfb0cb12f12496b5ab077a1b9fe6f2c59c312f5bf41e07"
+    "status": "pending"
   },
   "finalApkReview": {
     "status": "approved",
-    "evidence": "docs/audit/final-apk-review.json",
-    "sha256": "0b3170f14ca5bbebe2b146d5a855fbb42d4a25e5b47545c3681f3b96815be760"
+    "evidence": "docs/audit/final-apk-review-1.1.json",
+    "sha256": "84b7026e4c2320035dae1a217d81fa8d15d7466dfee174be24d8061b43c0d5de"
   }
 }

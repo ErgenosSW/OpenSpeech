@@ -1,4 +1,13 @@
-# Pierwsze publiczne wydanie OpenSpeech
+# OpenSpeech 1.1
+
+- [x] Zmieniłem klucz podpisujący i zapisałem publiczny odcisk certyfikatu.
+- [x] Sprawdziłem składniki, wyniki testów komputerowych i numer wersji 1.1 (8).
+- [ ] Potwierdzić na telefonie działanie aplikacji offline, wymowę, tempo, zatrzymywanie, zapis i edycję komunikatów, eksport WAV i udostępnianie.
+- [ ] Zmierzyć start, czas do dźwięku, pamięć i czas syntezy.
+- [ ] Zabezpieczyć kopię klucza i hasła poza laptopem.
+- [ ] Po zapisaniu wyników testów tego APK sprawdzić python3 scripts/check-release.py --publication.
+
+# Archiwum - pierwsze publiczne wydanie OpenSpeech
 
 Dystrybucja pozostaje wstrzymana do zakończenia kontroli publikacji. Repozytorium i kod pozostają publiczne. Nie wykonujemy commitów, pushów, tagów ani publikacji za właściciela.
 

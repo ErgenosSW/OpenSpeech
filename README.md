@@ -1,13 +1,14 @@
 # OpenSpeech
 
-OpenSpeech to darmowa, otwartoźródłowa aplikacja na Androida dla osób niemówiących. Pozwala wpisać tekst i odczytać go na głos, zapisywać własne komunikaty oraz udostępniać nagrania. Mowa jest generowana lokalnie, bez internetu, konta i płatnych usług.
+Tworzę OpenSpeech dla osób niemówiących. W aplikacji możesz wpisać tekst, odczytać go na głos, zapisać własne komunikaty i udostępnić nagrania. Mowa powstaje na urządzeniu, bez internetu, konta i płatnych usług.
 
-## Stan pierwszego wydania
-Przygotowana nowa wersja zastępuje stary model polskim syntetycznym głosem męskim na licencji CC BY-SA 4.0. Kod, licencje i zależności opisano w [THIRD_PARTY.md](THIRD_PARTY.md).
+## Wersja 1.1
 
-Kompilacja podpisanego APK do testów i zgoda na publiczną publikację są oddzielne. Przed publikacją wymagane są testy na telefonie i sprawdzenie końcowego APK zgodnie z [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Testy na komputerze nie zastępują testów urządzenia.
+**Zmieniłem klucz podpisujący aplikację.** Jeśli masz wersję 1.0 lub testową, najpierw przepisz ważne komunikaty do notatnika. Następnie odinstaluj poprzednią wersję i zainstaluj OpenSpeech.apk. **Odinstalowanie usuwa zapisane komunikaty i ustawienia.**
 
-**Przejście ze starego APK wymaga odinstalowania go i usuwa jego zapisane dane.** Poprzedniego klucza Android Debug nie odnaleziono; kolejne aktualizacje nowej wersji muszą używać tego samego nowego klucza.
+Wykorzystuję polski model głosu na licencji CC BY-SA 4.0. [Licencje i pochodzenie składników](THIRD_PARTY.md)
+
+[Opis zmian](docs/releases/v1.1.0.md)
 
 ## Funkcje
 
@@ -55,5 +56,3 @@ Oczekiwany błąd tej kontroli przed testami telefonu nie blokuje przygotowania 
 ## Licencja
 
 Kod aplikacji: GPL-3.0-only, zobacz [LICENSE](LICENSE). Model i komponenty zewnętrzne zachowują własne wolne licencje oraz wymagania dotyczące autorstwa, źródeł i redystrybucji. Pakiet źródeł OpenSpeech.zip musi odpowiadać udostępnianemu OpenSpeech.apk.
-
-Commit, tag, push i publikację wykonuje właściciel.
